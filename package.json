@@ -1,0 +1,9 @@
+{
+  "name": "context-collapse",
+  "private": true,
+  "description": "A memory game about AI chats that forget, rush you, and rewrite your notes.",
+  "scripts": {
+    "dev": "npx vercel dev",
+    "start": "npx serve ."
+  }
+}
