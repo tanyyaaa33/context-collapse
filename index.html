@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Context Collapse</title>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Libre+Caslon+Text:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <div id="note"><h1 id="task">Clearing the desk…</h1><p>Tap a line to pin it. Pin 3 true facts, then ship.</p></div>
+  <div id="watch"><output id="time">0:60</output><span id="score">Score 0</span><button id="sound">Ticks off</button><button id="retry">Retry</button></div>
+</header>
+<main id="desk"></main>
+<footer id="folder">
+  <div id="rewrite" hidden>
+    <p id="who"></p>
+    <div><span>Your scrap</span><b id="old"></b><button id="keep">Keep mine</button></div>
+    <div><span>“Improved” scrap</span><b id="new"></b><button id="replace">Replace it</button></div>
+  </div>
+  <p id="msg" role="status"></p>
+  <ul id="tray"></ul>
+  <button id="ship">Ship</button>
+  <small id="source"></small>
+</footer>
+<script src="game.js"></script>
+</body>
+</html>

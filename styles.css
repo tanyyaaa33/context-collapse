@@ -1,0 +1,47 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;font:15px/1.45 'Courier Prime',monospace;color:#25231f;overflow-x:hidden;
+background:radial-gradient(circle at 88% 62%,transparent 46px,#8a5a2b55 48px,#8a5a2b22 53px,transparent 56px),repeating-linear-gradient(#f1eadb 0 27px,#b9cbd4 28px)}
+h1,#msg,#ship{font-family:'Libre Caslon Text',serif}
+button{font:inherit;cursor:pointer;border:1px solid currentColor;background:none;color:inherit;padding:4px 10px}
+button:focus-visible{outline:3px solid #1d5fd1}
+header{display:flex;justify-content:space-between;gap:12px;padding:14px}
+#note{background:#ffe979;padding:12px 18px;max-width:640px;transform:rotate(-1deg);box-shadow:2px 5px 8px #0003}
+h1{font-size:clamp(17px,2.4vw,25px);margin:0;line-height:1.3}
+#note p{margin:6px 0 0}
+#watch{background:#222;color:#ddd;border-radius:14px;padding:8px;display:grid;gap:5px;text-align:center;align-self:start}
+#time{background:#a9b89a;color:#172012;font-size:30px;font-weight:700;padding:0 10px}
+#desk{flex:1;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;padding:10px}
+.win{--c:1;width:min(350px,100%);margin:6px -5px;background:#fff;border:1px solid #111;box-shadow:4px 8px 16px #0004;rotate:var(--r);filter:saturate(var(--c));animation:drop .18s ease-out}
+.win:hover,.win:focus-within{z-index:2}
+@keyframes drop{from{translate:0 -30px;scale:1.04}}
+.bar{display:flex;justify-content:space-between;align-items:center;padding:6px 9px;font-weight:700}
+.meter{height:6px;background:#8884}
+.meter i{display:block;height:100%;width:calc(var(--c)*100%);background:currentColor}
+.ctx{font-size:12px;padding:3px 9px}
+.reply{display:block;width:calc(100% - 16px);margin:8px;text-align:left;border:0;background:#8881;padding:9px;filter:blur(calc((1 - var(--c))*1.3px));opacity:calc(.3 + var(--c)*.7)}
+.reply:first-of-type{opacity:calc(var(--c)*1.4 - .2)}
+.reply:disabled{cursor:default;text-decoration:line-through}
+.drift span{position:relative;top:.6px}
+.drift{background-image:linear-gradient(168deg,transparent 49.7%,#8886 50%,transparent 50.4%)}
+.dead .reply{visibility:hidden}
+.ChatGPT{border-radius:4px}.ChatGPT .bar{background:#000;color:#fff}
+.Claude{background:#fbf1e6;border-color:#b9623c;border-radius:18px;overflow:hidden}.Claude .bar{background:#d98a63}
+.Gemini{background:#eef5ff;border-color:#7d9fd6;border-radius:9px}.Gemini .bar{background:#cfe0ff}.Gemini .bar b::before{content:'✦ ';color:#2458c5}
+.Grok{background:#1d1d1f;color:#fff;border:2px solid #fff;outline:1px solid #000}
+#folder{position:sticky;bottom:0;z-index:3;background:#d9b878;border-top:2px solid #8d6b32;border-radius:18px 18px 0 0;padding:8px 14px 12px;text-align:center}
+#tray{list-style:none;display:flex;gap:8px;padding:0;margin:6px 0;justify-content:center;min-height:52px}
+#tray li{flex:1;max-width:260px}
+#tray button{width:100%;height:100%;background:#fffdf5;border:0;box-shadow:1px 3px 5px #0004;rotate:-1deg;font-size:13px;animation:drop .16s}
+#msg{margin:0;font-size:17px}
+#ship{font-size:20px;font-weight:700;padding:5px 40px;border-width:2px}
+small{display:block}
+#rewrite{background:#fffdf5;border:2px dashed #a3271b;padding:8px;margin-bottom:8px;display:flex;flex-wrap:wrap;gap:8px}
+#rewrite p{width:100%;margin:0}
+#rewrite div{flex:1;min-width:140px;display:grid;gap:4px}
+.won #desk{display:grid;place-content:center}
+.stamp{font:700 clamp(30px,7vw,64px) 'Libre Caslon Text',serif;color:#1f6b3a;border:6px double;padding:12px 30px;rotate:-7deg}
+.lost #folder{filter:brightness(.6)}
+.lost .win{position:fixed;bottom:-20px;left:var(--x);z-index:5;pointer-events:none;animation:drop .18s}
+@media(max-width:700px){header{padding:8px;gap:6px}#tray{flex-direction:column;align-items:center;min-height:0}#tray li{width:100%;max-width:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
